@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily speed maths challenge</title>
+<meta name="claude:search" content="A daily speed maths challenge for bank exam aspirants: 35 calculation questions with five options each and a 20-minute timer, with negative marking. Questions change automatically every day, and the result card shows score, accuracy and time, ready to screenshot and share. Dark navy page with yellow highlights, like an online mock test or quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0F1A2E;--card:#16233D;--line:#2C3B58;--ink:#FFFFFF;--soft:#B8C2D6;--acc:#F5B700;--ok:#3DDC97;--bad:#FF7B7B}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:'Space Grotesk',Inter,sans-serif}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);padding:10px 16px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a{color:var(--acc)}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(16px,4vw) 32px}
+.hide{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{background:var(--acc);color:#0F1A2E;font-weight:800;padding:6px 14px;border-radius:999px;font-size:14px}
+.sub{color:var(--soft);margin:4px 0 0}
+.note{color:var(--soft);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main class="wrap" id="start">
+<style>
+.hero{margin:30px 0 8px}
+.hero h1{font-size:clamp(36px,8vw,52px);line-height:1.05;margin:0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.facts div{background:var(--card);border-radius:14px;padding:14px 8px;text-align:center}
+.facts b{display:block;font-family:'Space Grotesk',Inter,sans-serif;font-size:30px;color:var(--acc);line-height:1.2}
+.facts span{color:var(--soft);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--soft)}
+#start label{display:block;font-weight:600;margin:22px 0 6px}
+#nm{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+.go{width:100%;margin-top:14px;background:var(--acc);border-color:var(--acc);color:#0F1A2E;font-weight:800;font-size:18px;min-height:54px}
+.rules{margin:22px 0 0;padding-left:20px;color:var(--soft)}
+.rules li{margin:4px 0}
+</style>
+<div class="top"><span class="pill">RIGOR'S PDF</span><a href="https://t.me/RigorPDF">t.me/RigorPDF</a></div>
+<div class="hero"><h1>Daily Speed Maths Challenge</h1><p class="sub" id="meta">Challenge #1</p></div>
+<div class="facts"><div><b>35</b><span>Questions</span></div><div><b>20</b><span>Minute</span></div><div><b>−0.25</b><span>Negative marking</span></div></div>
+<div class="chips"><span>Multiplication</span><span>Square</span><span>Cube</span><span>Square root</span><span>Percentage</span><span>Division</span><span>Fraction</span><span>Simplification</span></div>
+<label for="nm">Aapka naam (result card par dikhega)</label>
+<input id="nm" maxlength="30" placeholder="Jaise: Rahul" autocomplete="nickname">
+<button class="go" id="startBtn">Challenge shuru karo</button>
+<ul class="rules">
+<li>Sahi answer +1, galat −0.25, chhoda hua 0.</li>
+<li>Calculator mat use karo, rough kaam copy par karo.</li>
+<li>20 minute khatam hote hi test apne aap submit ho jayega.</li>
+<li>PC par keyboard se bhi chala sakte ho: A–E answer, ← → question badlo.</li>
+<li>Result ka screenshot leke channel par share karo. Har din naye questions aate hain.</li>
+</ul>
+</main>
+
+<main class="wrap hide" id="test">
+<style>
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+#pos{font-weight:700;font-size:18px}
+.timer{font-family:'Space Grotesk',Inter,sans-serif;font-size:28px;font-weight:700;color:var(--acc)}
+.timer.low{color:var(--bad)}
+.submit{border-color:var(--acc);color:var(--acc);font-weight:800}
+.qcard{background:var(--card);border-radius:20px;padding:22px;margin:18px 0}
+.qn{color:var(--soft);font-weight:600;font-size:15px}
+.expr{font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(32px,8vw,48px);font-weight:700;margin:6px 0 0;line-height:1.15}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;font-size:20px;font-weight:600;padding:10px 16px;width:100%;min-height:56px}
+.opt i{flex:none;font-style:normal;width:34px;height:34px;border-radius:50%;border:2px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-size:15px;font-weight:800}
+.opt.sel{border-color:var(--acc);background:#2A2A22}
+.opt.sel i{background:var(--acc);color:#0F1A2E}
+.nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.nav .next{background:var(--acc);border-color:var(--acc);color:#0F1A2E;font-weight:800}
+details{margin-top:22px;background:var(--card);border-radius:16px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+.pal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
+.pal button{padding:0;font-weight:700}
+.pal .done{background:var(--acc);border-color:var(--acc);color:#0F1A2E}
+.pal .cur{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+</style>
+<div class="bar"><span id="pos">Q 1/35</span><span class="timer" id="timer">20:00</span><button class="submit" id="subBtn">Submit</button></div>
+<div class="qcard"><div class="qn" id="qtype">Question 1</div><div class="expr" id="expr"></div></div>
+<div class="opts" id="opts"></div>
+<div class="nav"><button id="prev">Pichhla</button><button id="clr">Clear</button><button class="next" id="next">Agla</button></div>
+<details open><summary>Question palette · <span id="cnt">0</span>/35 attempted</summary><div class="pal" id="pal"></div><p class="note">Peela = attempt kiya · safed ring = abhi wala question</p></details>
+</main>
+
+<main class="wrap hide" id="result">
+<style>
+.rc{background:var(--card);border-radius:24px;padding:22px;margin-top:4px;border:2px solid var(--acc)}
+.who{font-size:24px;font-weight:800;margin-top:16px}
+.score{font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(60px,17vw,92px);font-weight:700;color:var(--acc);line-height:1;margin:10px 0 2px}
+.score small{font-size:.38em;color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.stats div{background:var(--bg);border-radius:14px;padding:10px 12px}
+.stats b{display:block;font-family:'Space Grotesk',Inter,sans-serif;font-size:26px;line-height:1.25}
+.stats span{color:var(--soft);font-size:13px}
+.share{margin:16px 0 0;font-weight:700}
+.rev{margin-top:28px}
+.rev h2{font-size:30px;line-height:1.05;margin:0 0 8px}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .k{font-weight:700;color:var(--soft)}
+.row .e{font-weight:600;overflow-wrap:anywhere}
+.row .y{font-size:14px;color:var(--soft)}
+.row .m{font-weight:800}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.skip{color:var(--soft)}
+.again{width:100%;margin-top:18px}
+@media(max-width:420px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="rc">
+<div class="top"><span class="pill">RIGOR'S PDF</span><span class="sub" id="rmeta">Challenge #1</span></div>
+<div class="who" id="rname">Aspirant</div>
+<div class="score"><span id="rscore">0</span><small> / 35</small></div>
+<div class="sub">Speed Maths score</div>
+<div class="stats">
+<div><b class="ok" id="rok">0</b><span>Sahi</span></div>
+<div><b class="bad" id="rbad">0</b><span>Galat</span></div>
+<div><b id="rskip">0</b><span>Chhode</span></div>
+<div><b id="racc">0%</b><span>Accuracy</span></div>
+<div><b id="rtime">0:00</b><span>Time liya</span></div>
+<div><b id="rrate">–</b><span>Sec / question</span></div>
+</div>
+<p class="share">Iska screenshot leke t.me/RigorPDF par share karo</p>
+</div>
+<section class="rev"><h2>Answers check karo</h2><div id="rev"></div></section>
+<button class="again" id="again">Dobara practice karo</button>
+<p class="note">Kal naya challenge aayega, isi link par.</p>
+</main>
+
+<footer class="wrap" style="padding-top:0"><p class="note">Rigor's Pdf · Roz naya speed maths challenge · <a href="https://t.me/RigorPDF">t.me/RigorPDF</a></p></footer>
+
+<div id="dlg" class="hide" role="dialog" aria-modal="true" aria-labelledby="dtxt">
+<style>
+#dlg{position:fixed;inset:0;background:rgba(5,10,20,.75);display:grid;place-items:center;padding:16px;z-index:9}
+#dlg>div{background:var(--card);border-radius:20px;padding:22px;max-width:380px;width:100%;border:2px solid var(--line)}
+#dtxt{margin:0 0 16px;font-size:18px;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#yes{background:var(--acc);border-color:var(--acc);color:#0F1A2E;font-weight:800}
+</style>
+<div><p id="dtxt">Submit karna hai?</p><div class="two"><button id="no">Wapas jao</button><button id="yes">Haan, submit</button></div></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const T=1200, L='ABCDE';
+const now=new Date();
+const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const N=Math.max(1,Math.round((today-new Date(2026,11,18))/864e5)+1);
+const key=today.getFullYear()*10000+(today.getMonth()+1)*100+today.getDate();
+const dateTxt=today.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const LS='rigor-smc-'+key;
+
+let seed=key;
+const R=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+const pick=a=>a[Math.floor(R()*a.length)];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const G={
+ mul(){const a=ri(12,99),b=ri(12,99);return{t:'Multiplication',q:`${a} × ${b}`,a:a*b}},
+ sq(){const n=ri(21,99);return{t:'Square',q:`${n}²`,a:n*n}},
+ pct(){const p=pick([5,10,12.5,15,20,25,30,35,40,45,60,75,80]),b=ri(4,40)*40;return{t:'Percentage',q:`${p}% of ${b}`,a:p*b/100}},
+ div(){const d=ri(12,48),k=ri(12,99);return{t:'Division',q:`${d*k} ÷ ${d}`,a:k}},
+ add(){const a=ri(1000,9999),b=ri(1000,9999),c=ri(1000,Math.min(9999,a+b-100));return{t:'Addition / Subtraction',q:`${a} + ${b} − ${c}`,a:a+b-c}},
+ cube(){const n=ri(11,25);return{t:'Cube',q:`${n}³`,a:n**3}},
+ simp(){const a=ri(12,35),b=ri(11,29),c=ri(50,Math.min(299,a*b-20));return R()<.5?{t:'Simplification',q:`${a} × ${b} + ${c}`,a:a*b+c}:{t:'Simplification',q:`${a} × ${b} − ${c}`,a:a*b-c}},
+ frac(){const d=pick([4,5,6,8,9,12]);let n;do{n=ri(1,d-1)}while(gcd(n,d)!==1);const b=d*ri(12,99);return{t:'Fraction',q:`${n}/${d} of ${b}`,a:n*b/d}},
+ root(){const n=ri(31,99);return{t:'Square root',q:`√${n*n}`,a:n}}
+};
+const plan=[];
+[['mul',5],['sq',4],['pct',4],['div',4],['add',4],['cube',3],['simp',4],['frac',3],['root',4]].forEach(([k,c])=>{for(let i=0;i<c;i++)plan.push(k)});
+for(let i=plan.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[plan[i],plan[j]]=[plan[j],plan[i]]}
+const Q=plan.map(k=>{
+ const g=G[k]();
+ const offs=[1,2,9,10,11,20,-1,-2,-9,-10,-11,-20];
+ if(g.a>500)offs.push(90,100,-90,-100);
+ const set=new Set([g.a]);let n=0;
+ while(set.size<5&&n++<300){const v=g.a+pick(offs);if(v>0)set.add(v)}
+ const o=[...set].sort((x,y)=>x-y);
+ return{...g,o,c:o.indexOf(g.a)};
+});
+const fmt=x=>x.toLocaleString('en-IN');
+
+let S={key,v:'start',name:'',ans:Array(35).fill(-1),cur:0,t0:0,t1:0,prac:false};
+let tick=0;
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const left=()=>Math.max(0,T-Math.floor((Date.now()-S.t0)/1000));
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+
+function show(v){S.v=v;for(const id of['start','test','result'])$(id).classList.toggle('hide',id!==v);scrollTo(0,0)}
+
+function renderQ(){
+ const q=Q[S.cur],a=S.ans[S.cur];
+ $('pos').textContent=`Q ${S.cur+1}/35`;
+ $('qtype').textContent=`Question ${S.cur+1} · ${q.t}`;
+ $('expr').textContent=`${q.q} = ?`;
+ $('opts').innerHTML=q.o.map((x,i)=>`<button class="opt${a===i?' sel':''}" data-i="${i}" aria-pressed="${a===i}"><i>${L[i]}</i>${fmt(x)}</button>`).join('');
+ $('pal').innerHTML=Q.map((_,i)=>`<button class="${S.ans[i]>=0?'done':''}${i===S.cur?' cur':''}" data-j="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join('');
+ $('cnt').textContent=S.ans.filter(x=>x>=0).length;
+ $('prev').disabled=S.cur===0;
+ $('next').textContent=S.cur===34?'Submit':'Agla';
+ save();
+}
+
+function runTimer(){
+ clearInterval(tick);
+ const f=()=>{const l=left();$('timer').textContent=mmss(l);$('timer').classList.toggle('low',l<=120);if(l<=0)finish()};
+ f();tick=setInterval(f,1000);
+}
+
+function renderResult(){
+ let ok=0,bad=0;
+ S.ans.forEach((a,i)=>{if(a>=0)a===Q[i].c?ok++:bad++});
+ const sc=ok-bad*0.25,used=Math.min(T,Math.round((S.t1-S.t0)/1000));
+ $('rname').textContent=S.name||'Aspirant';
+ $('rmeta').textContent=`Challenge #${N} · ${dateTxt}${S.prac?' · Practice':''}`;
+ $('rscore').textContent=Number.isInteger(sc)?sc:sc.toFixed(2);
+ $('rok').textContent=ok;$('rbad').textContent=bad;$('rskip').textContent=35-ok-bad;
+ $('racc').textContent=(ok+bad?Math.round(ok*100/(ok+bad)):0)+'%';
+ $('rtime').textContent=mmss(used);
+ $('rrate').textContent=ok+bad?(used/(ok+bad)).toFixed(1):'–';
+ $('rev').innerHTML=Q.map((q,i)=>{
+  const a=S.ans[i],st=a<0?'skip':a===q.c?'ok':'bad',mk=a<0?'0':a===q.c?'+1':'−0.25';
+  return`<div class="row"><span class="k">${i+1}</span><div><div class="e">${q.q} = ${fmt(q.o[q.c])}</div><div class="y">Aapka: ${a<0?'chhoda':L[a]+') '+fmt(q.o[a])}</div></div><span class="m ${st}">${mk}</span></div>`;
+ }).join('');
+}
+
+function openDlg(){const n=S.ans.filter(a=>a>=0).length;$('dtxt').textContent=`${n} questions attempt kiye, ${35-n} bache hain. Submit karna hai?`;$('dlg').classList.remove('hide');$('no').focus()}
+function closeDlg(){$('dlg').classList.add('hide')}
+function finish(){clearInterval(tick);if(!S.t1)S.t1=Math.min(Date.now(),S.t0+T*1000);closeDlg();renderResult();show('result');save()}
+function begin(prac){S.name=$('nm').value.trim().slice(0,30);S.ans=Array(35).fill(-1);S.cur=0;S.t0=Date.now();S.t1=0;S.prac=prac;show('test');renderQ();runTimer()}
+function choose(i){S.ans[S.cur]=S.ans[S.cur]===i?-1:i;renderQ()}
+function go(d){const c=S.cur+d;if(c>=0&&c<35){S.cur=c;renderQ()}}
+
+$('startBtn').addEventListener('click',()=>begin(false));
+$('again').addEventListener('click',()=>begin(true));
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)choose(+b.dataset.i)});
+$('pal').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.cur=+b.dataset.j;renderQ()}});
+$('prev').addEventListener('click',()=>go(-1));
+$('next').addEventListener('click',()=>S.cur<34?go(1):openDlg());
+$('clr').addEventListener('click',()=>{S.ans[S.cur]=-1;renderQ()});
+$('subBtn').addEventListener('click',openDlg);
+$('no').addEventListener('click',closeDlg);
+$('yes').addEventListener('click',finish);
+addEventListener('keydown',e=>{
+ if(S.v!=='test'||!$('dlg').classList.contains('hide')||e.target.tagName==='INPUT')return;
+ const k=e.key.toUpperCase(),i=L.indexOf(k),n='12345'.indexOf(e.key);
+ if(k.length===1&&i>=0)choose(i);else if(n>=0)choose(n);else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
+});
+
+function boot(d){
+ $('meta').textContent=`Challenge #${N} · ${dateTxt}`;
+ let saved=null;try{saved=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
+ const src=d&&d.key===key?d:saved&&saved.key===key?saved:null;
+ if(src&&Array.isArray(src.ans)&&src.ans.length===35)S={...S,...src};
+ if(S.name)$('nm').value=S.name;
+ if(S.v==='test'){if(left()<=0)finish();else{show('test');renderQ();runTimer()}}
+ else if(S.v==='result'){renderResult();show('result')}
+ else show('start');
+ window.claude?.hot?.snapshot?.(()=>S);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

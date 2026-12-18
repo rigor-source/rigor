@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily English challenge</title>
+<meta name="claude:search" content="A daily English challenge for bank exam aspirants: 20 questions with five options each and a 15-minute timer, with negative marking. Synonyms, antonyms, fill in the blanks, error spotting, idioms, one-word substitution and spelling questions rotate every day. The result card shows score, accuracy and time, ready to screenshot. Dark navy mock-test page with yellow highlights.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0F1A2E;--card:#16233D;--line:#2C3B58;--ink:#FFFFFF;--soft:#B8C2D6;--acc:#F5B700;--ok:#3DDC97;--bad:#FF7B7B}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Space Grotesk',Inter,sans-serif}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);padding:10px 16px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a{color:var(--acc)}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(16px,4vw) 32px}
+.hide{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{background:var(--acc);color:#0F1A2E;font-weight:800;padding:6px 14px;border-radius:999px;font-size:14px}
+.sub{color:var(--soft);margin:4px 0 0}
+.note{color:var(--soft);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main class="wrap" id="start">
+<style>
+.hero{margin:30px 0 8px}
+.hero h1{font-size:clamp(36px,8vw,52px);line-height:1.05;margin:0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.facts div{background:var(--card);border-radius:14px;padding:14px 8px;text-align:center}
+.facts b{display:block;font-family:'Space Grotesk',Inter,sans-serif;font-size:30px;color:var(--acc);line-height:1.2}
+.facts span{color:var(--soft);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--soft)}
+#start label{display:block;font-weight:600;margin:22px 0 6px}
+#nm{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+.go{width:100%;margin-top:14px;background:var(--acc);border-color:var(--acc);color:#0F1A2E;font-weight:800;font-size:18px;min-height:54px}
+.rules{margin:22px 0 0;padding-left:20px;color:var(--soft)}
+.rules li{margin:4px 0}
+</style>
+<div class="top"><span class="pill">RIGOR'S PDF</span><a href="https://t.me/RigorPDF">t.me/RigorPDF</a></div>
+<div class="hero"><h1>Daily English Challenge</h1><p class="sub" id="meta">Challenge #1</p></div>
+<div class="facts"><div><b>20</b><span>Questions</span></div><div><b>15</b><span>Minute</span></div><div><b>−0.25</b><span>Negative marking</span></div></div>
+<div class="chips"><span>Synonyms</span><span>Antonyms</span><span>Fill in the Blanks</span><span>Error Spotting</span><span>Idioms</span><span>One Word Substitution</span><span>Spelling</span></div>
+<label for="nm">Aapka naam (result card par dikhega)</label>
+<input id="nm" maxlength="30" placeholder="Jaise: Rahul" autocomplete="nickname">
+<button class="go" id="startBtn">Challenge shuru karo</button>
+<ul class="rules">
+<li>Sahi answer +1, galat −0.25, chhoda hua 0.</li>
+<li>Pehle poora sentence padho, phir option chuno.</li>
+<li>15 minute khatam hote hi test apne aap submit ho jayega.</li>
+<li>PC par keyboard se bhi chala sakte ho: A–E answer, ← → question badlo.</li>
+<li>Result ka screenshot leke channel par share karo. Har din naye questions aate hain.</li>
+</ul>
+</main>
+
+<main class="wrap hide" id="test">
+<style>
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+#pos{font-weight:700;font-size:18px}
+.timer{font-family:'Space Grotesk',Inter,sans-serif;font-size:28px;font-weight:700;color:var(--acc)}
+.timer.low{color:var(--bad)}
+.submit{border-color:var(--acc);color:var(--acc);font-weight:800}
+.qcard{background:var(--card);border-radius:20px;padding:22px;margin:18px 0}
+.qn{color:var(--soft);font-weight:600;font-size:15px}
+.expr{font-size:clamp(19px,4.6vw,23px);font-weight:600;margin:8px 0 0;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;font-size:18px;font-weight:600;padding:10px 16px;width:100%;min-height:56px}
+.opt i{flex:none;font-style:normal;width:34px;height:34px;border-radius:50%;border:2px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-size:15px;font-weight:800}
+.opt.sel{border-color:var(--acc);background:#2A2A22}
+.opt.sel i{background:var(--acc);color:#0F1A2E}
+.nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.nav .next{background:var(--acc);border-color:var(--acc);color:#0F1A2E;font-weight:800}
+details{margin-top:22px;background:var(--card);border-radius:16px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+.pal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
+.pal button{padding:0;font-weight:700}
+.pal .done{background:var(--acc);border-color:var(--acc);color:#0F1A2E}
+.pal .cur{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+</style>
+<div class="bar"><span id="pos">Q 1</span><span class="timer" id="timer">00:00</span><button class="submit" id="subBtn">Submit</button></div>
+<div class="qcard"><div class="qn" id="qtype">Question 1</div><div class="expr" id="expr"></div></div>
+<div class="opts" id="opts"></div>
+<div class="nav"><button id="prev">Pichhla</button><button id="clr">Clear</button><button class="next" id="next">Agla</button></div>
+<details open><summary>Question palette · <span id="cnt">0</span>/20 attempted</summary><div class="pal" id="pal"></div><p class="note">Peela = attempt kiya · safed ring = abhi wala question</p></details>
+</main>
+
+<main class="wrap hide" id="result">
+<style>
+.rc{background:var(--card);border-radius:24px;padding:22px;margin-top:4px;border:2px solid var(--acc)}
+.who{font-size:24px;font-weight:800;margin-top:16px}
+.score{font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(60px,17vw,92px);font-weight:700;color:var(--acc);line-height:1;margin:10px 0 2px}
+.score small{font-size:.38em;color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.stats div{background:var(--bg);border-radius:14px;padding:10px 12px}
+.stats b{display:block;font-family:'Space Grotesk',Inter,sans-serif;font-size:26px;line-height:1.25}
+.stats span{color:var(--soft);font-size:13px}
+.share{margin:16px 0 0;font-weight:700}
+.rev{margin-top:28px}
+.rev h2{font-size:30px;line-height:1.05;margin:0 0 8px}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .k{font-weight:700;color:var(--soft)}
+.row .e{font-weight:600;white-space:pre-line;overflow-wrap:anywhere;font-size:15px}
+.row .y{font-size:14px;color:var(--soft);margin-top:4px}
+.row .y b{color:var(--ok)}
+.row .m{font-weight:800}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.skip{color:var(--soft)}
+.again{width:100%;margin-top:18px}
+@media(max-width:420px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="rc">
+<div class="top"><span class="pill">RIGOR'S PDF</span><span class="sub" id="rmeta">Challenge #1</span></div>
+<div class="who" id="rname">Aspirant</div>
+<div class="score"><span id="rscore">0</span><small> / 20</small></div>
+<div class="sub">English score</div>
+<div class="stats">
+<div><b class="ok" id="rok">0</b><span>Sahi</span></div>
+<div><b class="bad" id="rbad">0</b><span>Galat</span></div>
+<div><b id="rskip">0</b><span>Chhode</span></div>
+<div><b id="racc">0%</b><span>Accuracy</span></div>
+<div><b id="rtime">0:00</b><span>Time liya</span></div>
+<div><b id="rrate">–</b><span>Sec / question</span></div>
+</div>
+<p class="share">Iska screenshot leke t.me/RigorPDF par share karo</p>
+</div>
+<section class="rev"><h2>Answers check karo</h2><div id="rev"></div></section>
+<button class="again" id="again">Dobara practice karo</button>
+<p class="note">Kal naya challenge aayega, isi link par.</p>
+</main>
+
+<footer class="wrap" style="padding-top:0"><p class="note">Rigor's Pdf · Roz naya English challenge · <a href="https://t.me/RigorPDF">t.me/RigorPDF</a></p></footer>
+
+<div id="dlg" class="hide" role="dialog" aria-modal="true" aria-labelledby="dtxt">
+<style>
+#dlg{position:fixed;inset:0;background:rgba(5,10,20,.75);display:grid;place-items:center;padding:16px;z-index:9}
+#dlg>div{background:var(--card);border-radius:20px;padding:22px;max-width:380px;width:100%;border:2px solid var(--line)}
+#dtxt{margin:0 0 16px;font-size:18px;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#yes{background:var(--acc);border-color:var(--acc);color:#0F1A2E;font-weight:800}
+</style>
+<div><p id="dtxt">Submit karna hai?</p><div class="two"><button id="no">Wapas jao</button><button id="yes">Haan, submit</button></div></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const NQ=20, T=15*60, L='ABCDE';
+const now=new Date();
+const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const N=Math.max(1,Math.round((today-new Date(2026,11,18))/864e5)+1);
+const key=today.getFullYear()*10000+(today.getMonth()+1)*100+today.getDate();
+const dateTxt=today.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const LS='rigor-eng-'+key;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+let R=rng(key);
+const ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+const pick=a=>a[Math.floor(R()*a.length)];
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ord=n=>n+((n%100>=11&&n%100<=13)?'th':(['th','st','nd','rd'][n%10]||'th'));
+const BANK={
+S:[["ABUNDANT","Plentiful","Scarce","Rare","Meagre","Empty"],["CANDID","Frank","Secretive","Rude","Shy","Clever"],["DILIGENT","Hardworking","Lazy","Careless","Proud","Timid"],["FEEBLE","Weak","Strong","Brave","Loud","Rich"],["GENUINE","Authentic","Fake","Costly","Rare","Ordinary"],["HOSTILE","Unfriendly","Friendly","Generous","Calm","Polite"],["IMMENSE","Huge","Tiny","Average","Narrow","Light"],["JUBILANT","Joyful","Sad","Angry","Tired","Nervous"],["LUCID","Clear","Confusing","Dark","Heavy","Silent"],["METICULOUS","Careful","Careless","Hasty","Lazy","Rude"],["OBSOLETE","Outdated","Modern","Useful","Popular","Fresh"],["PRUDENT","Wise","Reckless","Foolish","Angry","Weak"],["RELUCTANT","Unwilling","Eager","Happy","Ready","Quick"],["SCARCE","Rare","Plenty","Common","Cheap","Large"],["TRANQUIL","Calm","Noisy","Busy","Wild","Angry"],["VIVID","Bright","Dull","Weak","Faint","Dark"],["ZEAL","Enthusiasm","Apathy","Fear","Doubt","Anger"],["ADVERSITY","Hardship","Prosperity","Success","Comfort","Luck"],["BRIEF","Short","Long","Slow","Wide","Loud"],["COMPEL","Force","Allow","Request","Stop","Help"],["DEXTEROUS","Skilful","Clumsy","Slow","Weak","Lazy"],["ELOQUENT","Fluent","Silent","Rude","Boring","Shy"],["FRUGAL","Thrifty","Wasteful","Rich","Greedy","Generous"],["GRATIFY","Please","Annoy","Ignore","Punish","Insult"],["INEVITABLE","Unavoidable","Avoidable","Uncertain","Rare","Sudden"]],
+A:[["ANCIENT","Modern","Old","Antique","Historic","Aged"],["BRAVE","Cowardly","Bold","Daring","Fearless","Heroic"],["CONCEAL","Reveal","Hide","Cover","Mask","Bury"],["DIMINISH","Increase","Reduce","Lessen","Shrink","Decline"],["EXPAND","Contract","Enlarge","Extend","Widen","Grow"],["FLEXIBLE","Rigid","Elastic","Soft","Adjustable","Bendable"],["GENEROUS","Stingy","Kind","Liberal","Giving","Charitable"],["HUMBLE","Arrogant","Modest","Simple","Polite","Meek"],["INFERIOR","Superior","Lower","Weaker","Poorer","Minor"],["JOVIAL","Gloomy","Cheerful","Merry","Jolly","Happy"],["LENIENT","Strict","Mild","Soft","Gentle","Kind"],["MAXIMUM","Minimum","Highest","Greatest","Peak","Top"],["NOVICE","Expert","Beginner","Learner","Trainee","Amateur"],["OPTIMIST","Pessimist","Dreamer","Believer","Idealist","Hopeful"],["PERMANENT","Temporary","Lasting","Stable","Fixed","Eternal"],["REJECT","Accept","Refuse","Deny","Decline","Dismiss"],["SHALLOW","Deep","Thin","Light","Flat","Empty"],["TIMID","Bold","Shy","Nervous","Fearful","Meek"],["VAGUE","Clear","Unclear","Hazy","Dim","Obscure"],["WEALTH","Poverty","Riches","Fortune","Money","Assets"],["ACQUIT","Convict","Release","Free","Pardon","Excuse"],["BENEVOLENT","Malevolent","Kind","Generous","Helpful","Charitable"],["CONSENT","Refusal","Agreement","Approval","Assent","Permission"],["ARTIFICIAL","Natural","Fake","Synthetic","Man-made","False"],["FREQUENT","Rare","Common","Regular","Usual","Repeated"]],
+F:[["She has been working here ___ 2019.","since","for","from","by","at"],["He is good ___ mathematics.","at","in","on","with","for"],["The train had left before we ___ the station.","reached","reach","had reach","reaching","have reached"],["Neither the manager nor the clerks ___ present.","were","was","is","has been","be"],["I prefer tea ___ coffee.","to","than","over","from","with"],["If I ___ rich, I would help the poor.","were","am","will be","have been","being"],["The bank ___ new branches in five cities last year.","opened","opens","has opened","will open","opening"],["He insisted ___ paying the bill.","on","for","to","at","in"],["Each of the students ___ given a book.","was","were","have been","are","be"],["The meeting was called ___ due to heavy rain.","off","of","out","up","in"],["She is the ___ of the two sisters.","elder","eldest","older than","most old","oldest"],["Hardly had I reached home ___ it started raining.","when","than","then","so","after"],["The interest rate was ___ by the RBI last month.","raised","rose","risen","rise","rising"],["He has a ___ for music.","flair","flare","flier","flour","flayer"],["Please fill ___ the form carefully before submitting it.","in","of","at","with","by"],["Mohan, along with his friends, ___ going to Delhi.","is","are","were","have","be"],["The customer complained ___ the poor service.","about","at","for","to","with"],["I have been waiting for you ___ two hours.","for","since","from","by","till"],["The loan was ___ after verification of documents.","sanctioned","sanctions","sanctioning","sanction","to sanction"],["He speaks English as fluently ___ his teacher.","as","than","like","so","that"],["One should keep ___ promises.","one's","their","your","our","its"],["The thief was caught ___ handed.","red","blue","black","white","green"],["She was accused ___ stealing money.","of","for","with","about","on"],["By next year, he ___ his degree.","will have completed","completes","completed","has completed","is completing"],["Scarcely had the bell rung ___ the students rushed out.","when","than","then","so","but"]],
+E:[[["Each of the boys","have submitted","the form","on time."],1],[["He did not","knew the answer","to the question","asked by the teacher."],1],[["The number of students","in the class","are increasing","every year."],2],[["She is one of","the best player","in the team","this season."],1],[["I am living","in this city","since 2015","with my family."],0],[["The furniture","in our office","are very old","and needs repair."],2],[["He bought","an university","textbook from","the market."],1],[["Neither of the two","candidates","were selected","for the post."],2],[["If he will work hard,","he will","surely pass","the exam."],0],[["The manager asked me","that why","I was late","for the meeting."],1],[["She has","returned back","from her trip","to Shimla."],1],[["My brother","is senior","than me","by three years."],2],[["The police","has arrested","the thief","near the station."],1],[["He is","more smarter","than his","elder brother."],1],[["I look forward","to meet you","at the conference","next week."],1],[["Ten kilometres","are not","a long distance","for a runner."],1],[["Despite of","the heavy rain,","the match","was played."],0],[["The scenery","of Kashmir","is very beautiful","in winter."],4],[["She sings","very well","and her sister","dances beautifully."],4],[["One of my friend","has joined","a bank","as a clerk."],0]],
+I:[["A piece of cake","Very easy","Very tasty","A small part","A costly thing","A sweet reward"],["Break the ice","To start a conversation","To break something","To feel cold","To end a friendship","To win a fight"],["Burn the midnight oil","To work or study late at night","To waste money","To cook food at night","To light a lamp","To sleep early"],["Once in a blue moon","Very rarely","Every night","Very often","During the full moon","Never"],["Hit the nail on the head","To say exactly the right thing","To hurt oneself","To do carpentry","To make a mistake","To get angry"],["Cry over spilt milk","To regret what cannot be undone","To waste food","To cry loudly","To complain about prices","To clean a mess"],["Under the weather","Feeling unwell","Very happy","Outdoors","In bad weather","Very busy"],["Spill the beans","To reveal a secret","To waste food","To make a mess","To cook badly","To tell a lie"],["Bite the bullet","To face a difficult situation bravely","To get hurt","To eat quickly","To fight a war","To avoid trouble"],["Cost an arm and a leg","To be very expensive","To get injured","To be cheap","To work hard","To lose a fight"],["Beat around the bush","To avoid the main point","To clean the garden","To hit someone","To search for something","To win easily"],["A blessing in disguise","Something good that seemed bad at first","A hidden enemy","A secret gift","A bad habit","A false promise"],["Hit the sack","To go to bed","To lose a job","To punch something","To pack a bag","To start work"],["Let the cat out of the bag","To reveal a secret","To free a pet","To go shopping","To make a mistake","To scare someone"],["Call it a day","To stop working for the day","To name a day","To phone someone","To start early","To celebrate"]],
+O:[["A person who speaks many languages","Polyglot","Monoglot","Bilingual","Orator","Translator"],["A person who does not believe in God","Atheist","Theist","Pagan","Heretic","Agnostic"],["The life history of a person written by himself","Autobiography","Biography","Epitaph","Diary","Novel"],["A person who looks on the bright side of things","Optimist","Pessimist","Realist","Cynic","Fatalist"],["Fear of heights","Acrophobia","Claustrophobia","Hydrophobia","Agoraphobia","Xenophobia"],["One who cannot be corrected","Incorrigible","Invincible","Indelible","Inevitable","Infallible"],["A place where coins are made","Mint","Bank","Treasury","Vault","Mine"],["Handwriting that cannot be read","Illegible","Ineligible","Invisible","Inaudible","Indelible"],["A person who lends money at a very high rate of interest","Usurer","Banker","Debtor","Creditor","Miser"],["A speech made without preparation","Extempore","Rehearsed","Monologue","Dialogue","Lecture"],["One who is present everywhere","Omnipresent","Omnipotent","Omniscient","Immortal","Infinite"],["A list of items to be discussed at a meeting","Agenda","Minutes","Memo","Schedule","Notice"],["A person who works without being paid","Volunteer","Mercenary","Employee","Servant","Contractor"],["Animals that eat only plants","Herbivores","Carnivores","Omnivores","Insectivores","Predators"],["Government by the people","Democracy","Monarchy","Autocracy","Oligarchy","Bureaucracy"]],
+P:[["Accommodation","Accomodation","Acommodation","Accommodasion","Acomodation"],["Necessary","Neccessary","Necessery","Neccesary","Nesessary"],["Occurrence","Occurence","Ocurrence","Occurrance","Ocurence"],["Separate","Seperate","Separete","Saparate","Seperete"],["Definitely","Definately","Defenitely","Definitly","Difinitely"],["Embarrass","Embarass","Embaras","Emberrass","Embarras"],["Guarantee","Garantee","Guarentee","Gaurantee","Guarante"],["Maintenance","Maintainance","Maintenence","Mantenance","Maintanance"],["Privilege","Privelege","Priviledge","Privilage","Previlege"],["Recommend","Recomend","Reccommend","Reccomend","Recommand"],["Committee","Commitee","Comittee","Committe","Comitee"],["Restaurant","Restaurent","Resturant","Restraunt","Restuarant"],["Conscience","Concience","Consience","Conscence","Conscienc"],["Entrepreneur","Entrepeneur","Enterpreneur","Entreprenuer","Entrepreneure"],["Questionnaire","Questionaire","Questionnare","Questinnaire","Questionnair"]]
+};
+const ALL=[];
+for(const t in BANK)BANK[t].forEach((x,i)=>ALL.push([t,i]));
+R=rng(20261218);sh(ALL);R=rng(key);
+const start=((N-1)*NQ)%ALL.length;
+const today_=[...Array(NQ)].map((_,i)=>ALL[(start+i)%ALL.length]);
+const mixed=(ans,rest)=>{const o=sh([ans,...rest]);return{o,c:o.indexOf(ans)}};
+const Q=today_.map(([t,i])=>{
+ const x=BANK[t][i];
+ if(t==='S')return{t:'Synonym',q:`Choose the word most similar in meaning to:\n${x[0]}`,r:`${x[0]} (synonym)`,...mixed(x[1],x.slice(2))};
+ if(t==='A')return{t:'Antonym',q:`Choose the word opposite in meaning to:\n${x[0]}`,r:`${x[0]} (antonym)`,...mixed(x[1],x.slice(2))};
+ if(t==='F')return{t:'Fill in the Blank',q:`Fill in the blank:\n${x[0]}`,r:x[0],...mixed(x[1],x.slice(2))};
+ if(t==='E')return{t:'Error Spotting',q:`Kis part mein error hai?\n${x[0].map((p,j)=>`(${L[j]}) ${p}`).join(' ')}`,r:x[0].join(' '),o:[...x[0],'No error'],c:x[1]};
+ if(t==='I')return{t:'Idioms & Phrases',q:`What is the meaning of the idiom:\n"${x[0]}"`,r:`"${x[0]}"`,...mixed(x[1],x.slice(2))};
+ if(t==='O')return{t:'One Word Substitution',q:`One word for:\n${x[0]}`,r:x[0],...mixed(x[1],x.slice(2))};
+ return{t:'Spelling',q:'Choose the correctly spelt word:',r:'Correct spelling',...mixed(x[0],x.slice(1))};
+});
+
+
+let S={key,v:'start',name:'',ans:Array(NQ).fill(-1),cur:0,t0:0,t1:0,prac:false};
+let tick=0;
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const left=()=>Math.max(0,T-Math.floor((Date.now()-S.t0)/1000));
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+
+function show(v){S.v=v;for(const id of['start','test','result'])$(id).classList.toggle('hide',id!==v);scrollTo(0,0)}
+
+function renderQ(){
+ const q=Q[S.cur],a=S.ans[S.cur];
+ $('pos').textContent=`Q ${S.cur+1}/${NQ}`;
+ $('qtype').textContent=`Question ${S.cur+1} · ${q.t}`;
+ $('expr').textContent=q.q;
+ $('opts').innerHTML=q.o.map((x,i)=>`<button class="opt${a===i?' sel':''}" data-i="${i}" aria-pressed="${a===i}"><i>${L[i]}</i>${esc(x)}</button>`).join('');
+ $('pal').innerHTML=Q.map((_,i)=>`<button class="${S.ans[i]>=0?'done':''}${i===S.cur?' cur':''}" data-j="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join('');
+ $('cnt').textContent=S.ans.filter(x=>x>=0).length;
+ $('prev').disabled=S.cur===0;
+ $('next').textContent=S.cur===NQ-1?'Submit':'Agla';
+ save();
+}
+
+function runTimer(){
+ clearInterval(tick);
+ const f=()=>{const l=left();$('timer').textContent=mmss(l);$('timer').classList.toggle('low',l<=120);if(l<=0)finish()};
+ f();tick=setInterval(f,1000);
+}
+
+function renderResult(){
+ let ok=0,bad=0;
+ S.ans.forEach((a,i)=>{if(a>=0)a===Q[i].c?ok++:bad++});
+ const sc=ok-bad*0.25,used=Math.min(T,Math.round((S.t1-S.t0)/1000));
+ $('rname').textContent=S.name||'Aspirant';
+ $('rmeta').textContent=`Challenge #${N} · ${dateTxt}${S.prac?' · Practice':''}`;
+ $('rscore').textContent=Number.isInteger(sc)?sc:sc.toFixed(2);
+ $('rok').textContent=ok;$('rbad').textContent=bad;$('rskip').textContent=NQ-ok-bad;
+ $('racc').textContent=(ok+bad?Math.round(ok*100/(ok+bad)):0)+'%';
+ $('rtime').textContent=mmss(used);
+ $('rrate').textContent=ok+bad?(used/(ok+bad)).toFixed(1):'–';
+ $('rev').innerHTML=Q.map((q,i)=>{
+  const a=S.ans[i],st=a<0?'skip':a===q.c?'ok':'bad',mk=a<0?'0':a===q.c?'+1':'−0.25';
+  return`<div class="row"><span class="k">${i+1}</span><div><div class="e">${esc(q.r||q.q)}</div><div class="y">Sahi: <b>${L[q.c]}) ${esc(q.o[q.c])}</b> · Aapka: ${a<0?'chhoda':L[a]+') '+esc(q.o[a])}</div></div><span class="m ${st}">${mk}</span></div>`;
+ }).join('');
+}
+
+function openDlg(){const n=S.ans.filter(a=>a>=0).length;$('dtxt').textContent=`${n} questions attempt kiye, ${NQ-n} bache hain. Submit karna hai?`;$('dlg').classList.remove('hide');$('no').focus()}
+function closeDlg(){$('dlg').classList.add('hide')}
+function finish(){clearInterval(tick);if(!S.t1)S.t1=Math.min(Date.now(),S.t0+T*1000);closeDlg();renderResult();show('result');save()}
+function begin(prac){S.name=$('nm').value.trim().slice(0,30);S.ans=Array(NQ).fill(-1);S.cur=0;S.t0=Date.now();S.t1=0;S.prac=prac;show('test');renderQ();runTimer()}
+function choose(i){S.ans[S.cur]=S.ans[S.cur]===i?-1:i;renderQ()}
+function go(d){const c=S.cur+d;if(c>=0&&c<NQ){S.cur=c;renderQ()}}
+
+$('startBtn').addEventListener('click',()=>begin(false));
+$('again').addEventListener('click',()=>begin(true));
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)choose(+b.dataset.i)});
+$('pal').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.cur=+b.dataset.j;renderQ()}});
+$('prev').addEventListener('click',()=>go(-1));
+$('next').addEventListener('click',()=>S.cur<NQ-1?go(1):openDlg());
+$('clr').addEventListener('click',()=>{S.ans[S.cur]=-1;renderQ()});
+$('subBtn').addEventListener('click',openDlg);
+$('no').addEventListener('click',closeDlg);
+$('yes').addEventListener('click',finish);
+addEventListener('keydown',e=>{
+ if(S.v!=='test'||!$('dlg').classList.contains('hide')||e.target.tagName==='INPUT')return;
+ const k=e.key.toUpperCase(),i=L.indexOf(k),n='12345'.indexOf(e.key);
+ if(k.length===1&&i>=0)choose(i);else if(n>=0)choose(n);else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
+});
+
+function boot(d){
+ $('meta').textContent=`Challenge #${N} · ${dateTxt}`;
+ let saved=null;try{saved=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
+ const src=d&&d.key===key?d:saved&&saved.key===key?saved:null;
+ if(src&&Array.isArray(src.ans)&&src.ans.length===NQ)S={...S,...src};
+ if(S.name)$('nm').value=S.name;
+ if(S.v==='test'){if(left()<=0)finish();else{show('test');renderQ();runTimer()}}
+ else if(S.v==='result'){renderResult();show('result')}
+ else show('start');
+ window.claude?.hot?.snapshot?.(()=>S);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
